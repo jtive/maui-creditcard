@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiAppPersonalInfo.ViewModels"
+             x:Class="MauiAppPersonalInfo.Pages.AddAddressPage"
+             x:DataType="vm:AddAddressViewModel"
+             Title="Add Address">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" Color="#007ACC" />
+
+            <Frame IsVisible="{Binding HasError}" BackgroundColor="#DC3545" Padding="12">
+                <Label Text="{Binding ErrorMessage}" TextColor="White" />
+            </Frame>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Entry Grid.Row="0" Grid.ColumnSpan="2" Placeholder="Address Type" Text="{Binding Address.AddressType}" />
+                <Entry Grid.Row="1" Grid.ColumnSpan="2" Placeholder="Street Address" Text="{Binding Address.StreetAddress}" />
+                <Entry Grid.Row="2" Grid.Column="0" Placeholder="City" Text="{Binding Address.City}" />
+                <Entry Grid.Row="2" Grid.Column="1" Placeholder="State" Text="{Binding Address.State}" />
+                <Entry Grid.Row="3" Grid.Column="0" Placeholder="Zip Code" Text="{Binding Address.ZipCode}" />
+                <Entry Grid.Row="3" Grid.Column="1" Placeholder="Country" Text="{Binding Address.Country}" />
+                <Switch Grid.Row="4" Grid.ColumnSpan="2" IsToggled="{Binding Address.IsPrimary}">
+                    <Switch.ThumbColor>Green</Switch.ThumbColor>
+                </Switch>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0" Text="Save" BackgroundColor="#28A745" TextColor="White" Clicked="OnSaveClicked" />
+                <Button Grid.Column="1" Text="Cancel" BackgroundColor="#6C757D" TextColor="White" Clicked="OnCancelClicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
+

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiAppPersonalInfo.ViewModels"
+             xmlns:models="clr-namespace:MauiAppPersonalInfo.Models"
+             x:Class="MauiAppPersonalInfo.Pages.PersonsPage"
+             x:DataType="vm:PersonsViewModel"
+             Title="{Binding Title}">
+
+    <RefreshView IsRefreshing="{Binding IsBusy}" Command="{Binding RefreshCommand}">
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+                
+                <!-- Header with Add/Home Buttons -->
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <Label Grid.Column="0" 
+                           Text="Persons" 
+                           Style="{StaticResource Headline}" />
+                    <Button Grid.Column="1" 
+                            Text="Add Person" 
+                            BackgroundColor="#007ACC" 
+                            TextColor="White" 
+                            Clicked="OnAddPersonClicked" />
+                    <Button Grid.Column="2"
+                            Text="Home"
+                            BackgroundColor="#6C757D"
+                            TextColor="White"
+                            Clicked="OnHomeClicked" />
+                </Grid>
+
+                <!-- Loading Indicator -->
+                <ActivityIndicator IsVisible="{Binding IsBusy}" 
+                                   IsRunning="{Binding IsBusy}" 
+                                   Color="#007ACC" />
+
+                <!-- Error Message -->
+                <Frame IsVisible="{Binding HasError}" BackgroundColor="#DC3545" Padding="15">
+                    <Label Text="{Binding ErrorMessage}" TextColor="White" />
+                </Frame>
+
+                <!-- Persons List -->
+                <CollectionView ItemsSource="{Binding Persons}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:PersonDto">
+                            <Frame BackgroundColor="White" 
+                                   Padding="15" 
+                                   Margin="0,5" 
+                                   HasShadow="True">
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+                                    
+                                    <!-- Name -->
+                                    <Label Grid.Row="0" 
+                                           Grid.Column="0" 
+                                           Text="{Binding FirstName}" 
+                                           FontSize="18" 
+                                           FontAttributes="Bold" />
+                                    <Label Grid.Row="0" 
+                                           Grid.Column="0" 
+                                           Text="{Binding LastName}" 
+                                           FontSize="18" 
+                                           FontAttributes="Bold" />
+                                    
+                                    <!-- Birth Date -->
+                                    <Label Grid.Row="1" 
+                                           Grid.Column="0" 
+                                           Text="{Binding BirthDate, StringFormat='Born: {0:MM/dd/yyyy}'}" 
+                                           FontSize="14" 
+                                           TextColor="Gray" />
+                                    
+                                    <!-- Created Date -->
+                                    <Label Grid.Row="2" 
+                                           Grid.Column="0" 
+                                           Text="{Binding CreatedAt, StringFormat='Created: {0:MM/dd/yyyy}'}" 
+                                           FontSize="12" 
+                                           TextColor="Gray" />
+                                    
+                                    <!-- Action Buttons -->
+                                    <StackLayout Grid.Row="0" 
+                                                 Grid.RowSpan="3" 
+                                                 Grid.Column="1" 
+                                                 Orientation="Horizontal" 
+                                                 Spacing="5">
+                                        <Button Text="View" 
+                                                BackgroundColor="#17A2B8" 
+                                                TextColor="White" 
+                                                FontSize="12" 
+                                                Clicked="OnViewPersonClicked" 
+                                                CommandParameter="{Binding Id}" />
+                                        <Button Text="Edit" 
+                                                BackgroundColor="#FFC107" 
+                                                TextColor="White" 
+                                                FontSize="12" 
+                                                Clicked="OnEditPersonClicked" 
+                                                CommandParameter="{Binding Id}" />
+                                        <Button Text="Delete" 
+                                                BackgroundColor="#DC3545" 
+                                                TextColor="White" 
+                                                FontSize="12" 
+                                                Clicked="OnDeletePersonClicked" 
+                                                CommandParameter="{Binding Id}" />
+                                    </StackLayout>
+
+                                    <!-- Addresses Preview -->
+                                    <VerticalStackLayout Grid.Row="3" Grid.Column="0" Spacing="6"
+                                                         IsVisible="{Binding Addresses.Count, Converter={StaticResource CountToBoolConverter}}">
+                                        <Label Text="Addresses" FontSize="14" FontAttributes="Bold" TextColor="#007ACC" />
+                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Addresses}" Spacing="2">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="models:AddressDto">
+                                                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto" ColumnSpacing="8">
+                                                        <Label Grid.Column="0" Text="•" />
+                                                        <Label Grid.Column="1" 
+                                                               Text="{Binding StreetAddress}"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </VerticalStackLayout>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Empty State -->
+                <VerticalStackLayout IsVisible="{Binding Persons.Count, Converter={StaticResource CountToBoolConverter}}" 
+                                     HorizontalOptions="Center" 
+                                     VerticalOptions="Center" 
+                                     Spacing="20">
+                    <Label Text="No persons found" 
+                           FontSize="18" 
+                           TextColor="Gray" 
+                           HorizontalOptions="Center" />
+                    <Button Text="Add Your First Person" 
+                            BackgroundColor="#007ACC" 
+                            TextColor="White" 
+                            Clicked="OnAddPersonClicked" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+
+</ContentPage>

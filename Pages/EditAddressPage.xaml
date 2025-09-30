@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiAppPersonalInfo.ViewModels"
+             x:Class="MauiAppPersonalInfo.Pages.EditAddressPage"
+             x:DataType="vm:EditAddressViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsVisible="{Binding IsBusy}" 
+                               IsRunning="{Binding IsBusy}" 
+                               Color="#007ACC" />
+
+            <!-- Error Message -->
+            <Frame IsVisible="{Binding HasError}" BackgroundColor="#DC3545" Padding="15">
+                <Label Text="{Binding ErrorMessage}" TextColor="White" />
+            </Frame>
+
+            <!-- Success Message -->
+            <Frame IsVisible="{Binding HasSuccess}" BackgroundColor="#28A745" Padding="15">
+                <Label Text="{Binding SuccessMessage}" TextColor="White" />
+            </Frame>
+
+            <!-- Address Form -->
+            <Frame BackgroundColor="White" 
+                   Padding="20" 
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="20">
+                    
+                    <!-- Header -->
+                    <Label Text="Edit Address" 
+                           Style="{StaticResource Headline}" />
+
+                    <!-- Address Information -->
+                    <Frame BackgroundColor="#F8F9FA" Padding="15">
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="Address Information" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#007ACC" />
+                            
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="15">
+                                <Entry Grid.Row="0" Grid.ColumnSpan="2" 
+                                       Text="{Binding Address.AddressType}" 
+                                       Placeholder="Address Type (e.g., Home, Work, Mailing)" />
+                                
+                                <Entry Grid.Row="1" Grid.ColumnSpan="2" 
+                                       Text="{Binding Address.StreetAddress}" 
+                                       Placeholder="Street Address" />
+                                
+                                <Entry Grid.Row="2" Grid.Column="0" 
+                                       Text="{Binding Address.City}" 
+                                       Placeholder="City" />
+                                <Entry Grid.Row="2" Grid.Column="1" 
+                                       Text="{Binding Address.State}" 
+                                       Placeholder="State" 
+                                       MaxLength="2" />
+                                
+                                <Entry Grid.Row="3" Grid.Column="0" 
+                                       Text="{Binding Address.ZipCode}" 
+                                       Placeholder="Zip Code" 
+                                       Keyboard="Numeric" />
+                                <Entry Grid.Row="3" Grid.Column="1" 
+                                       Text="{Binding Address.Country}" 
+                                       Placeholder="Country" 
+                                       MaxLength="2" />
+                                
+                                <StackLayout Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="10">
+                                    <Label Text="Primary Address:" VerticalOptions="Center" />
+                                    <Switch IsToggled="{Binding Address.IsPrimary}" />
+                                </StackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Action Buttons -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0" 
+                                Text="Save Changes" 
+                                BackgroundColor="#28A745" 
+                                TextColor="White" 
+                                Clicked="OnSaveClicked" />
+                        <Button Grid.Column="1" 
+                                Text="Cancel" 
+                                BackgroundColor="#6C757D" 
+                                TextColor="White" 
+                                Clicked="OnCancelClicked" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
+

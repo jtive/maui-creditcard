@@ -1,0 +1,87 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Bb]uild/
+**/[Bb]in/
+**/[Oo]bj/
+
+# .NET
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nuget.props
+*.nuget.targets
+*.nupkg
+*.snupkg
+*.nuspec
+
+# MAUI / Xamarin outputs
+*.apk
+*.aab
+*.ipa
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.appxupload
+*.appxrecipe
+*.dsym
+
+# Platform intermediates
+*.dylib
+*.a
+*.bundle
+
+# Publish profiles and local config
+**/Properties/PublishProfiles/
+*.pubxml
+*.publishsettings
+
+# IDE settings
+.idea/
+.vscode/
+*.code-workspace
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Test/coverage
+TestResults/
+*.coverage
+*.coveragexml
+coverage/
+
+# Cache/temp
+*.cache
+*.tmp
+*.log
+
+# Resharper / Rider
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# Node (if present)
+node_modules/
+
+# Keys/certificates (do not commit secrets)
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.pem
+*.cer
+*.key
+
+

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppPersonalInfo.Pages.AddPersonPage"
+             Title="Add Person">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <Label Text="Add New Person" 
+                   Style="{StaticResource Headline}" 
+                   HorizontalOptions="Center" />
+
+            <!-- First Name -->
+            <Frame BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="First Name *" FontAttributes="Bold" />
+                    <Entry x:Name="FirstNameEntry" 
+                           Placeholder="Enter first name" 
+                           Text="{Binding FirstName}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Last Name -->
+            <Frame BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Last Name *" FontAttributes="Bold" />
+                    <Entry x:Name="LastNameEntry" 
+                           Placeholder="Enter last name" 
+                           Text="{Binding LastName}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Birth Date -->
+            <Frame BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Birth Date *" FontAttributes="Bold" />
+                    <DatePicker x:Name="BirthDatePicker" 
+                                Date="{Binding BirthDate}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- SSN -->
+            <Frame BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="SSN *" FontAttributes="Bold" />
+                    <Entry x:Name="SSNEntry" 
+                           Placeholder="Enter 9-digit SSN" 
+                           Text="{Binding SSN}"
+                           Keyboard="Numeric"
+                           MaxLength="9" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" 
+                        Text="Cancel" 
+                        BackgroundColor="#6C757D" 
+                        TextColor="White" 
+                        Clicked="OnCancelClicked" />
+                <Button Grid.Column="1" 
+                        Text="Save" 
+                        BackgroundColor="#007ACC" 
+                        TextColor="White" 
+                        Clicked="OnSaveClicked" />
+            </Grid>
+
+            <!-- Error Message -->
+            <Frame x:Name="ErrorFrame" 
+                   IsVisible="False" 
+                   BackgroundColor="#DC3545" 
+                   Padding="15">
+                <Label x:Name="ErrorMessageLabel" 
+                       TextColor="White" />
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiAppPersonalInfo.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiAppPersonalInfo"
+    xmlns:pages="clr-namespace:MauiAppPersonalInfo.Pages"
+    Shell.FlyoutBehavior="Disabled"
+    Title="Personal Info Manager">
+
+    <ShellContent
+        Title="Dashboard"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="dashboard" />
+
+    <ShellContent
+        Title="Persons"
+        ContentTemplate="{DataTemplate pages:PersonsPage}"
+        Route="persons" />
+
+    <ShellContent
+        Title="Add Person"
+        ContentTemplate="{DataTemplate pages:AddPersonPage}"
+        Route="addperson" />
+
+    <ShellContent
+        Title="View Person"
+        ContentTemplate="{DataTemplate pages:ViewPersonPage}"
+        Route="viewperson" />
+
+    <ShellContent
+        Title="Edit Person"
+        ContentTemplate="{DataTemplate pages:EditPersonPage}"
+        Route="editperson" />
+
+    <ShellContent
+        Title="View Address"
+        ContentTemplate="{DataTemplate pages:ViewAddressPage}"
+        Route="address" />
+
+    <ShellContent
+        Title="Edit Address"
+        ContentTemplate="{DataTemplate pages:EditAddressPage}"
+        Route="editaddress" />
+
+    <ShellContent
+        Title="Add Address"
+        ContentTemplate="{DataTemplate pages:AddAddressPage}"
+        Route="addaddress" />
+
+    <ShellContent
+        Title="Manage Addresses"
+        ContentTemplate="{DataTemplate pages:ManageAddressesPage}"
+        Route="manageaddresses" />
+
+</Shell>

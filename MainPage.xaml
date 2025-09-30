@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiAppPersonalInfo.ViewModels"
+             xmlns:models="clr-namespace:MauiAppPersonalInfo.Models"
+             x:Class="MauiAppPersonalInfo.MainPage"
+             x:DataType="vm:DashboardViewModel"
+             Title="{Binding Title}">
+
+    <RefreshView IsRefreshing="{Binding IsBusy}" Command="{Binding RefreshCommand}">
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+                
+                <!-- Header -->
+                <Label Text="Personal Information Management Dashboard" 
+                       Style="{StaticResource Headline}" 
+                       HorizontalOptions="Center" />
+
+                <!-- Statistics Cards -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="10" RowSpacing="10">
+                    
+                    <!-- Total Persons Card -->
+                    <Frame Grid.Row="0" Grid.Column="0" BackgroundColor="#007ACC" Padding="15">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding PersonsCount}" 
+                                   TextColor="White" 
+                                   FontSize="24" 
+                                   FontAttributes="Bold" 
+                                   HorizontalOptions="Center" />
+                            <Label Text="Total Persons" 
+                                   TextColor="White" 
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Total Addresses Card -->
+                    <Frame Grid.Row="0" Grid.Column="1" BackgroundColor="#17A2B8" Padding="15">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding AddressesCount}" 
+                                   TextColor="White" 
+                                   FontSize="24" 
+                                   FontAttributes="Bold" 
+                                   HorizontalOptions="Center" />
+                            <Label Text="Total Addresses" 
+                                   TextColor="White" 
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Credit Cards Card -->
+                    <Frame Grid.Row="1" Grid.Column="0" BackgroundColor="#FFC107" Padding="15">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding CreditCardsCount}" 
+                                   TextColor="White" 
+                                   FontSize="24" 
+                                   FontAttributes="Bold" 
+                                   HorizontalOptions="Center" />
+                            <Label Text="Credit Cards" 
+                                   TextColor="White" 
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- System Status Card -->
+                    <Frame Grid.Row="1" Grid.Column="1" BackgroundColor="{Binding SystemHealthy, Converter={StaticResource BoolToColorConverter}}" Padding="15">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding SystemHealthy, Converter={StaticResource BoolToStatusConverter}}" 
+                                   TextColor="White" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   HorizontalOptions="Center" />
+                            <Label Text="System Status" 
+                                   TextColor="White" 
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Quick Actions -->
+                <Frame BackgroundColor="LightGray" Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Quick Actions" FontSize="18" FontAttributes="Bold" />
+                        <Button Text="Test API Connection" 
+                                BackgroundColor="#6F42C1" 
+                                TextColor="White" 
+                                Clicked="OnTestApiClicked" />
+                        <Button Text="Add New Person" 
+                                BackgroundColor="#007ACC" 
+                                TextColor="White" 
+                                Clicked="OnAddPersonClicked" />
+                        <Button Text="View All Persons" 
+                                BackgroundColor="#28A745" 
+                                TextColor="White" 
+                                Clicked="OnViewPersonsClicked" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Recent Persons -->
+                <Frame BackgroundColor="LightGray" Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Recent Persons" FontSize="18" FontAttributes="Bold" />
+                        
+                        <CollectionView ItemsSource="{Binding RecentPersons}">
+                            <CollectionView.ItemTemplate> 
+                                <DataTemplate x:DataType="models:PersonDto">
+                                    <Grid Padding="10" ColumnDefinitions="*,Auto">
+                                        <VerticalStackLayout Grid.Column="0">
+                                            <Label Text="{Binding FirstName}" 
+                                                   FontAttributes="Bold" />
+                                            <Label Text="{Binding LastName}" 
+                                                   FontAttributes="Bold" />
+                                            <Label Text="{Binding CreatedAt, StringFormat='Created: {0:MM/dd/yyyy}'}" 
+                                                   FontSize="12" 
+                                                   TextColor="Gray" />
+                                        </VerticalStackLayout>
+                                        <Button Grid.Column="1" 
+                                                Text="View" 
+                                                BackgroundColor="#007ACC" 
+                                                TextColor="White" 
+                                                Clicked="OnViewPersonClicked" 
+                                                CommandParameter="{Binding Id}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Error Message -->
+                <Frame IsVisible="{Binding HasError}" BackgroundColor="#DC3545" Padding="15">
+                    <Label Text="{Binding ErrorMessage}" TextColor="White" />
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+
+</ContentPage>

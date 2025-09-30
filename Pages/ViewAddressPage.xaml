@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiAppPersonalInfo.ViewModels"
+             x:Class="MauiAppPersonalInfo.Pages.ViewAddressPage"
+             x:DataType="vm:ViewAddressViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsVisible="{Binding IsBusy}" 
+                               IsRunning="{Binding IsBusy}" 
+                               Color="#007ACC" />
+
+            <!-- Error Message -->
+            <Frame IsVisible="{Binding HasError}" BackgroundColor="#DC3545" Padding="15">
+                <Label Text="{Binding ErrorMessage}" TextColor="White" />
+            </Frame>
+
+            <!-- Address Details -->
+            <Frame IsVisible="{Binding Address, Converter={StaticResource IsNotNullConverter}}" 
+                   BackgroundColor="White" 
+                   Padding="20" 
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    
+                    <!-- Header -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" 
+                               Text="{Binding Address.AddressType}" 
+                               Style="{StaticResource Headline}" />
+                        <Button Grid.Column="1" 
+                                Text="Edit" 
+                                BackgroundColor="#FFC107" 
+                                TextColor="White" 
+                                Clicked="OnEditClicked" />
+                    </Grid>
+
+                    <!-- Address Information -->
+                    <Frame BackgroundColor="#F8F9FA" Padding="15">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Address Information" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#007ACC" />
+                            
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+                                <Label Grid.Row="0" Grid.Column="0" Text="Type:" FontAttributes="Bold" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Address.AddressType}" />
+                                
+                                <Label Grid.Row="1" Grid.Column="0" Text="Street:" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Address.StreetAddress}" />
+                                
+                                <Label Grid.Row="2" Grid.Column="0" Text="City:" FontAttributes="Bold" />
+                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Address.City}" />
+                                
+                                <Label Grid.Row="3" Grid.Column="0" Text="State:" FontAttributes="Bold" />
+                                <Label Grid.Row="3" Grid.Column="1" Text="{Binding Address.State}" />
+                                
+                                <Label Grid.Row="4" Grid.Column="0" Text="Zip Code:" FontAttributes="Bold" />
+                                <Label Grid.Row="4" Grid.Column="1" Text="{Binding Address.ZipCode}" />
+                                
+                                <Label Grid.Row="5" Grid.Column="0" Text="Country:" FontAttributes="Bold" />
+                                <Label Grid.Row="5" Grid.Column="1" Text="{Binding Address.Country}" />
+                                
+                                <Label Grid.Row="6" Grid.Column="0" Text="Primary:" FontAttributes="Bold" />
+                                <Label Grid.Row="6" Grid.Column="1" Text="{Binding Address.IsPrimary, StringFormat='{0}'}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Metadata -->
+                    <Frame BackgroundColor="#E9ECEF" Padding="15">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Record Information" 
+                                   FontSize="14" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#6C757D" />
+                            
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="5">
+                                <Label Grid.Row="0" Grid.Column="0" Text="Created:" FontSize="12" TextColor="#6C757D" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Address.CreatedAt, StringFormat='{0:MM/dd/yyyy HH:mm}'}" FontSize="12" TextColor="#6C757D" />
+                                
+                                <Label Grid.Row="1" Grid.Column="0" Text="Updated:" FontSize="12" TextColor="#6C757D" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Address.UpdatedAt, StringFormat='{0:MM/dd/yyyy HH:mm}'}" FontSize="12" TextColor="#6C757D" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Action Buttons -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0" 
+                                Text="Edit Address" 
+                                BackgroundColor="#FFC107" 
+                                TextColor="White" 
+                                Clicked="OnEditClicked" />
+                        <Button Grid.Column="1" 
+                                Text="Back" 
+                                BackgroundColor="#6C757D" 
+                                TextColor="White" 
+                                Clicked="OnBackClicked" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
+
